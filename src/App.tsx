@@ -1,34 +1,21 @@
-import Hero from "@sections/1.Hero";
+import { Routes, Route } from "react-router";
 
+import LandingPage from "@/pages/LandingPage";
 
-import './App.css'
-import ProductShowcase from "@sections/2.ProductShowcase";
-import ProductIntroduction from "@sections/3.ProductIntroduction";
-import ProjectManagement from "@sections/4.ProjectManagement";
-import DeveloperWorkspace from "@sections/5.DeveloperWorkspace";
-import InteractiveCanvas from "@sections/6.InteractiveCanvas";
-import Personalization from "@sections/7.Personalization";
-import OfflineFirstPrivacy from "@sections/8.OfflineFirstPrivacy";
-import Download from "@sections/9.Download";
-import { Stack } from "@mui/material";
+import "./App.css";
+import PalettePage from "@/pages/PalettePage";
+import ReleasePage from "@/pages/ReleasePage";
 
 function App() {
-
   return (
     <>
-      <Stack direction="column" spacing={0} sx={{ width: '100%', bgcolor: '#ffffff' }}>
-        <Hero />
-        <ProductShowcase />
-        <ProductIntroduction />
-        <ProjectManagement />
-        <DeveloperWorkspace />
-        <InteractiveCanvas />
-        <Personalization />
-        <OfflineFirstPrivacy />
-        <Download />
-      </Stack>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/releases" element={<ReleasePage />} />
+        <Route path="/palette" element={<PalettePage />} />
+      </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

@@ -1,3 +1,4 @@
+import Footer from "@component/Footer";
 import Navbar from "@component/Navbar";
 
 interface AppLayoutProps {
@@ -11,6 +12,7 @@ export const AppLayout: React.FC<AppLayoutProps> = (
     <div>
       <Navbar />
       {children}
+      <Footer />
     </div>
   );
 };

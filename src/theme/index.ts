@@ -18,7 +18,7 @@ export const theme = (mode: PaletteMode) =>
 				styleOverrides: {
 					root: {
 						textTransform: "none",
-						fontWeight: 600,
+						borderRadius: 4,
 					},
 				},
 			},
