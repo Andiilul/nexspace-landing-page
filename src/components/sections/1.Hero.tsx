@@ -50,7 +50,9 @@ const HeroContainer = styled(Box)({
 
 const Hero = () => {
   return (
-    <HeroWrapper>
+    <HeroWrapper sx={{
+      userSelect:"none"
+    }}>
       <HeroContainer>
         <Stack
           spacing={4}
@@ -104,7 +106,7 @@ const Hero = () => {
             </Typography>
           </Stack>
 
-          <Typography sx={{ color: "text.secondary" }}>
+          <Typography variant="h6" sx={{ color: "text.secondary" }}>
             Your own little universe - Made for focused work
           </Typography>
         </Stack>
