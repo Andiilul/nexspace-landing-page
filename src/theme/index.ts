@@ -1,5 +1,6 @@
 import { createTheme, type PaletteMode } from "@mui/material";
 import { palette } from "./palette";
+import { layoutSpacing } from "./spacing";
 
 const params = new URLSearchParams(window.location.search);
 const urlMode = params.get("theme");
@@ -38,6 +39,8 @@ export const theme = (mode: PaletteMode) =>
 		palette: palette(
 			urlMode === "dark" || urlMode === "light" ? urlMode : mode,
 		),
+			spacing: 8,
+		layoutSpacing,
 
 		typography: {
 			fontFamily: '"Inter", "Roboto", "Arial", sans-serif',

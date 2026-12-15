@@ -8,13 +8,30 @@ import { alpha, useTheme } from "@mui/material/styles";
 const ProductShowcase = () => {
   const theme = useTheme();
 
-
   return (
     <LayoutWrapper
       sx={{
-        backgroundColor: "background.paper",
+        backgroundColor: "background.default",
         position: "relative",
+        isolation: "isolate",
         overflow: "hidden",
+
+        // Section background gradient
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          inset: 0,
+          zIndex: -1,
+          pointerEvents: "none",
+
+          background: `linear-gradient(
+            to bottom,
+            ${theme.palette.background.paper} 0%,
+            ${theme.palette.background.paper} 20%,
+            ${alpha(theme.palette.primary.light, 0.2)} 45%,
+            ${theme.palette.background.default} 100%
+          )`,
+        },
       }}
     >
       <LayoutContainer
@@ -22,15 +39,15 @@ const ProductShowcase = () => {
           display: "flex",
           gap: "16px",
           flexDirection: "column",
-          //Laptop
-          ['@media (min-width: 1024px)']: {
-            gap: "32px",
 
-          },
-          //Tablet
-          ['@media (min-width: 768px)']: {
+          // Tablet
+          "@media (min-width: 768px)": {
             gap: "24px",
+          },
 
+          // Laptop
+          "@media (min-width: 1024px)": {
+            gap: "32px",
           },
         }}
       >
@@ -40,20 +57,19 @@ const ProductShowcase = () => {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            //Laptop
-            ['@media (min-width: 1024px)']: {
 
-            },
-            //Tablet
-            ['@media (min-width: 768px)']: {
+            "@media (min-width: 768px)": {
               alignItems: "normal",
-
             },
           }}
         >
-          <Typography variant="body1" color="primary" sx={{
-            fontWeight: "600"
-          }}>
+          <Typography
+            variant="body1"
+            color="primary"
+            sx={{
+              fontWeight: 600,
+            }}
+          >
             THE WORKSPACE
           </Typography>
 
@@ -62,14 +78,9 @@ const ProductShowcase = () => {
               display: "flex",
               justifyContent: "space-between",
               flexDirection: "column",
-              //Laptop
-              ['@media (min-width: 1024px)']: {
 
-              },
-              //Tablet
-              ['@media (min-width: 768px)']: {
+              "@media (min-width: 768px)": {
                 flexDirection: "row",
-
               },
             }}
           >
@@ -78,13 +89,9 @@ const ProductShowcase = () => {
               sx={{
                 fontWeight: 690,
                 textAlign: "center",
-                //Laptop
-                ['@media (min-width: 1024px)']: {
 
-                },
-                //Tablet
-                ['@media (min-width: 768px)']: {
-                  textAlign: "left"
+                "@media (min-width: 768px)": {
+                  textAlign: "left",
                 },
               }}
             >
@@ -93,18 +100,17 @@ const ProductShowcase = () => {
               to do your best work.
             </Typography>
 
-            <Typography variant="body1" sx={{
-              fontWeight: "600",
-              textAlign: "center",
-              //Laptop
-              ['@media (min-width: 1024px)']: {
+            <Typography
+              variant="body1"
+              sx={{
+                fontWeight: 600,
+                textAlign: "center",
 
-              },
-              //Tablet
-              ['@media (min-width: 768px)']: {
-                textAlign: "left"
-              },
-            }}>
+                "@media (min-width: 768px)": {
+                  textAlign: "left",
+                },
+              }}
+            >
               Plan your projects, organize your ideas,
               <br />
               and manage your development workflow
@@ -118,47 +124,27 @@ const ProductShowcase = () => {
         <Box
           sx={{
             position: "relative",
-            isolation: "isolate",
             display: "flex",
             width: "100%",
-
-            // Background gradient
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              top: 0,
-              bottom: "-128px",
-              left: "50%",
-              width: "100vw",
-              transform: "translateX(-50%)",
-              zIndex: -1,
-              pointerEvents: "none",
-
-              background: `linear-gradient(
-                to bottom,
-                ${alpha(theme.palette.primary.light, 0)} 0%,
-                ${alpha(theme.palette.primary.light, 0.2)} 100%
-              )`,
-            },
+            border: `solid 2px ${alpha(
+              theme.palette.text.primary,
+              0.2,
+            )}`,
+            borderRadius: "12px",
+            overflow: "hidden",
           }}
         >
-          <Box sx={{
-            border: `solid 2px ${alpha(theme.palette.text.primary, 0.2)}`,
-            borderRadius: "12px",
-            overflow: "clip"
-          }}>
-            <Box
-              component="img"
-              src={`/images/2.Product-Showcase A ${theme.palette.mode}.png`}
-              alt="NexSpace Product Showcase"
-              sx={{
-                display: "block",
-                width: "100%",
-                height: "auto",
-                objectFit: "contain",
-              }}
-            />
-          </Box>
+          <Box
+            component="img"
+            src={`/images/2.Product-Showcase A ${theme.palette.mode}.png`}
+            alt="NexSpace Product Showcase"
+            sx={{
+              display: "block",
+              width: "100%",
+              height: "auto",
+              objectFit: "contain",
+            }}
+          />
         </Box>
       </LayoutContainer>
     </LayoutWrapper>
