@@ -3,8 +3,9 @@ import { Routes, Route } from "react-router";
 import LandingPage from "@/pages/LandingPage";
 
 import "./App.css";
-import PalettePage from "@/pages/PalettePage";
 import ReleasePage from "@/pages/ReleasePage";
+import NotFoundPage from "@/pages/_NotFoundPage";
+import PalettePage from "@/pages/PalettePage";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/releases" element={<ReleasePage />} />
         <Route path="/palette" element={<PalettePage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   );

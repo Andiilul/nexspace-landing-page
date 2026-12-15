@@ -1,6 +1,20 @@
 import { useState, useRef, useEffect } from "react";
 import { alpha, styled } from "@mui/material/styles";
-import { Box, Button, IconButton, Typography } from "@mui/material";
+import {
+  AppBar,
+  Box,
+  Button,
+  Divider,
+  Drawer,
+  IconButton,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Toolbar,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
 
 import GitHubIcon from "@mui/icons-material/GitHub";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
@@ -311,7 +325,7 @@ const CollapsedDownloadButton = styled(CollapsedButton)(
    NAVBAR COMPONENT
 ========================================================= */
 
-const Navbar = () => {
+const DesktopNavbar = () => {
   const [expanded, setExpanded] = useState(false);
 
   const collapseTimeout = useRef<
@@ -383,8 +397,8 @@ const Navbar = () => {
         }}
       >
         {/* ===============================================
-            COLLAPSED MODE
-        =============================================== */}
+          COLLAPSED MODE
+      =============================================== */}
 
         <CollapsedContent
           data-active={!expanded}
@@ -413,8 +427,8 @@ const Navbar = () => {
         </CollapsedContent>
 
         {/* ===============================================
-            EXPANDED MODE
-        =============================================== */}
+          EXPANDED MODE
+      =============================================== */}
 
         <ExpandedContent
           data-active={expanded}
@@ -455,6 +469,132 @@ const Navbar = () => {
       </NavbarContainer>
     </NavbarWrapper>
   );
+};
+
+/* =========================================================
+   MOBILE NAVBAR
+========================================================= */
+
+const mobileMenu = [
+  { label: "Overview", href: "/#overview" },
+  { label: "Features", href: "/#features" },
+  { label: "Themes", href: "/#themes" },
+];
+
+const MobileNavbar = () => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const closeDrawer = () => setDrawerOpen(false);
+
+  return (
+    <>
+      <AppBar position="fixed">
+        <Toolbar>
+          <IconButton
+            edge="start"
+            color="inherit"
+            aria-label="Open navigation menu"
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(true)}
+            sx={{ mr: 2 }}
+          >
+            <MenuRoundedIcon />
+          </IconButton>
+
+          <Box
+            component="a"
+            href="/"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.75,
+              color: "inherit",
+              textDecoration: "none",
+            }}
+          >
+            <NavbarLogo
+              src="/logo/Logo%20Icon%20Only.svg"
+              alt=""
+            />
+            <Typography
+              variant="h6"
+              sx={{ fontWeight: 700, letterSpacing: "-0.05em" }}
+            >
+              nexspace.
+            </Typography>
+          </Box>
+        </Toolbar>
+      </AppBar>
+
+      {/* Reserve the height of the fixed AppBar. */}
+      <Toolbar />
+
+      <Drawer
+        anchor="left"
+        variant="temporary"
+        open={drawerOpen}
+        onClose={closeDrawer}
+      >
+        <Box
+          component="nav"
+          aria-label="Mobile navigation"
+          sx={{ width: 260, maxWidth: "100vw" }}
+        >
+          <Toolbar>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+              <NavbarLogo
+                src="/logo/Logo%20Icon%20Only.svg"
+                alt=""
+              />
+              <NavbarBrand>nexspace.</NavbarBrand>
+            </Box>
+          </Toolbar>
+
+          <Divider />
+
+          <List>
+            {mobileMenu.map(({ label, href }) => (
+              <ListItem key={href} disablePadding>
+                <ListItemButton
+                  component="a"
+                  href={href}
+                  onClick={closeDrawer}
+                >
+                  <ListItemText primary={label} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
+
+          <Divider />
+
+          <List>
+            <ListItem disablePadding>
+              <ListItemButton
+                component="a"
+                href="https://github.com/Andiilul"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeDrawer}
+              >
+                <ListItemText primary="GitHub" />
+              </ListItemButton>
+            </ListItem>
+          </List>
+        </Box>
+      </Drawer>
+    </>
+  );
+};
+
+/* =========================================================
+   RESPONSIVE NAVBAR
+========================================================= */
+
+const Navbar = () => {
+  const medium = useMediaQuery("(min-width:768px)");
+
+  return medium ? <DesktopNavbar /> : <MobileNavbar />;
 };
 
 export default Navbar;

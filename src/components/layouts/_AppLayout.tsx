@@ -1,5 +1,6 @@
 import Footer from "@component/Footer";
 import Navbar from "@component/Navbar";
+// import Navbar from "@component/Navbar";
 
 interface AppLayoutProps {
   children?: React.ReactNode;

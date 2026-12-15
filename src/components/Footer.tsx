@@ -308,11 +308,11 @@ const Footer = () => {
               Release Notes
               <ArrowOutwardRoundedIcon />
             </HighlightLink>
-
+            {/* 
             <HighlightLink href="/palette">
               Color Palette
               <ArrowOutwardRoundedIcon />
-            </HighlightLink>
+            </HighlightLink> */}
 
             <FooterLink
               href="https://github.com/Andiilul"

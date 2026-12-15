@@ -5,19 +5,22 @@ const HeroWrapper = styled(Box)(({ theme }) => ({
   position: "relative",
   isolation: "isolate",
   overflow: "hidden",
-
   display: "flex",
   width: "100%",
-  height: "768px",
-  padding: "48px",
-
-  alignItems: "center",
+  boxSizing: "border-box",
+  padding: theme.spacing(6, 3),
   justifyContent: "center",
-  flexDirection: "column",
-
+  alignItems: "center",
   backgroundColor: theme.palette.background.paper,
 
-  // Dot pattern
+  [theme.breakpoints.up("sm")]: {
+    padding: theme.spacing(8, 4),
+  },
+
+  [theme.breakpoints.up("md")]: {
+    minHeight: 768,
+    padding: theme.spacing(6),
+  },
 
   "&::before": {
     content: '""',
@@ -25,120 +28,150 @@ const HeroWrapper = styled(Box)(({ theme }) => ({
     inset: 0,
     zIndex: -1,
     pointerEvents: "none",
-    backgroundImage: `radial-gradient(${alpha(theme.palette.text.secondary, 0.45)} 1.5px, transparent 1.5px)`,
+    backgroundImage: `radial-gradient(
+      ${alpha(theme.palette.text.secondary, 0.45)} 1.5px,
+      transparent 1.5px
+    )`,
     backgroundSize: "28px 28px",
-    maskImage: "radial-gradient(ellipse at 75% 50%, black 0%, transparent 85%)",
+    maskImage:
+      "radial-gradient(ellipse at 75% 50%, black 0%, transparent 85%)",
   },
+
   "&::after": {
     content: '""',
     position: "absolute",
     inset: 0,
     zIndex: -1,
     pointerEvents: "none",
-    background: `radial-gradient(ellipse at 75% 50%, ${alpha(theme.palette.primary.main, 0.15)} 0%, transparent 50%)`,
+    background: `radial-gradient(
+      ellipse at 75% 50%,
+      ${alpha(theme.palette.primary.main, 0.15)} 0%,
+      transparent 50%
+    )`,
   },
 }));
 
-
-const HeroContainer = styled(Box)({
+const HeroContainer = styled(Box)(({ theme }) => ({
   display: "flex",
-  width: "100%",
-  height: "100%",
+  flexDirection: "column",
+  alignItems: "center",
   justifyContent: "space-between",
-  maxWidth: "1280px",
-});
+  width: "100%",
+  maxWidth: 1280,
+  gap: theme.spacing(6),
+
+  [theme.breakpoints.up("md")]: {
+    flexDirection: "row",
+    gap: theme.spacing(4),
+  },
+}));
 
 const Hero = () => {
+
+
   return (
-    <HeroWrapper sx={{
-      userSelect:"none"
-    }}>
+    <HeroWrapper sx={{ userSelect: "none" }}>
       <HeroContainer>
         <Stack
-          spacing={4}
           sx={{
-            height: "100%",
-            display: "flex",
+            flex: { md: "1 1 55%" },
+            minWidth: 0,
+            gap: { xs: 3, md: 4 },
             justifyContent: "center",
-            alignItems: "flex-start",
+            alignItems: { xs: "center", md: "flex-start" },
+            textAlign: { xs: "center", md: "left" },
           }}
         >
           <Typography
             sx={{
               color: "primary.main",
               fontWeight: 600,
+              fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+              letterSpacing: "0.08em",
             }}
           >
             PERSONAL DESKTOP WORKSPACE
           </Typography>
 
-          <Stack>
-            <Typography
-              variant="h2"
+          <Typography
+            component="h1"
+            sx={{
+              fontWeight: 800,
+              color: "text.primary",
+              fontSize: {
+                xs: "2.5rem",
+                sm: "3.5rem",
+                md: "3.75rem",
+                lg: "4.5rem",
+              },
+              lineHeight: 1.1,
+              letterSpacing: "-0.04em",
+            }}
+          >
+            Big ideas start
+            <br />
+            with a little
+            <br />
+            <Box
+              component="span"
               sx={{
-                fontWeight: 800,
-                color: "text.primary",
-              }}
-            >
-              Big ideas start
-            </Typography>
-
-            <Typography
-              variant="h2"
-              sx={{
-                fontWeight: 800,
-                color: "text.primary",
-              }}
-            >
-              with a little
-            </Typography>
-
-            <Typography
-              variant="h2"
-              sx={{
-                fontWeight: 800,
                 color: "primary.main",
-                letterSpacing: "-0.375rem",
-                fontFamily: "Inter",
+                fontFamily: "Inter, sans-serif",
+                letterSpacing: "-0.07em",
               }}
             >
               space.
-            </Typography>
-          </Stack>
+            </Box>
+          </Typography>
 
-          <Typography variant="h6" sx={{ color: "text.secondary" }}>
-            Your own little universe - Made for focused work
+          <Typography
+            sx={{
+              color: "text.secondary",
+              fontSize: { xs: "1rem", sm: "1.125rem", md: "1.25rem" },
+              lineHeight: 1.6,
+              maxWidth: 480,
+            }}
+          >
+            Your own little universe — Made for focused work
           </Typography>
         </Stack>
 
-        <Box
+        <Stack
           sx={{
-            display: "flex",
-            flexDirection: "column",
+            flex: { md: "1 1 40%" },
+            minWidth: 0,
+            width: { xs: "100%", md: "auto" },
+            gap: 2,
             justifyContent: "center",
             alignItems: "center",
-            height: "100%",
+            display: { xs: "none", md: "block" }
           }}
         >
-          <img
-            style={{
-              height: "360px",
-            }}
+          <Box
+            component="img"
             src="/logo/Logo%20Icon%20Only.svg"
             alt="NexSpace"
+            sx={{
+              display: "block",
+              width: "100%",
+              maxWidth: { xs: 200, sm: 280, md: 360 },
+              height: "auto",
+              objectFit: "contain",
+            }}
           />
 
           <Typography
-            variant="h2"
+            component="p"
             sx={{
               fontWeight: 600,
-              letterSpacing: "0px",
+              fontSize: { xs: "2rem", sm: "2.75rem", md: "3.75rem" },
+              letterSpacing: 0,
               color: "primary.main",
             }}
           >
             Nexspace.
           </Typography>
-        </Box>
+        </Stack>
       </HeroContainer>
     </HeroWrapper>
   );

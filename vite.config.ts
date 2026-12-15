@@ -8,6 +8,9 @@ export default defineConfig({
 	devtools: {
 		apply: "serve",
 	},
+	server: {
+		allowedHosts: true,
+	},
 	plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
 	resolve: {
 		alias: {
