@@ -2,8 +2,10 @@ import {
   LayoutContainer,
   LayoutWrapper,
 } from "@component/layouts/commonLayout";
-import { Box, Typography } from "@mui/material";
 import { alpha, useTheme } from "@mui/material/styles";
+
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
 
 const ProductShowcase = () => {
   const theme = useTheme();
@@ -136,7 +138,7 @@ const ProductShowcase = () => {
         >
           <Box
             component="img"
-            src={`/images/2.Product-Showcase A ${theme.palette.mode}.png`}
+            src={`/images/2.Product-Showcase A ${theme.palette.mode}.webp`}
             alt="NexSpace Product Showcase"
             sx={{
               display: "block",

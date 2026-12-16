@@ -1,6 +1,8 @@
-import { createTheme, type PaletteMode } from "@mui/material";
+import { type PaletteMode } from "@mui/material";
 import { palette } from "./palette";
 import { layoutSpacing } from "./spacing";
+
+import { createTheme } from '@mui/material/styles';
 
 const params = new URLSearchParams(window.location.search);
 const urlMode = params.get("theme");

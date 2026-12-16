@@ -1,5 +1,8 @@
-import { Box, Stack, Typography } from "@mui/material";
 import { alpha, styled } from "@mui/material/styles";
+
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 const HeroWrapper = styled(Box)(({ theme }) => ({
   position: "relative",

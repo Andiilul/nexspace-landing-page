@@ -1,17 +1,14 @@
 import { useState } from "react";
-import {
-  Box,
-  Typography,
-  ThemeProvider,
-  createTheme,
-  type PaletteMode,
-} from "@mui/material";
+import { type PaletteMode } from "@mui/material";
 
-import { styled } from "@mui/material/styles";
+import { styled, ThemeProvider, createTheme } from "@mui/material/styles";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 
 import { palette } from "@/theme/palette";
+
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
 
 /* =========================================================
    Themes

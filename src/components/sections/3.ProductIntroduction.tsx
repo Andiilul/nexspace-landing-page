@@ -3,19 +3,13 @@ import {
   LayoutWrapper,
 } from "@component/layouts/commonLayout";
 
-import {
-  CreateOutlined,
-  FolderOutlined,
-  TerminalOutlined,
-} from "@mui/icons-material";
-
-import {
-  alpha,
-  Box,
-  Divider,
-  styled,
-  Typography,
-} from "@mui/material";
+import { alpha, styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import Typography from '@mui/material/Typography';
+import CreateOutlined from '@mui/icons-material/CreateOutlined';
+import FolderOutlined from '@mui/icons-material/FolderOutlined';
+import TerminalOutlined from '@mui/icons-material/TerminalOutlined';
 
 const PillarsCard = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -24,13 +18,13 @@ const PillarsCard = styled(Box)(({ theme }) => ({
   overflow: "hidden",
   borderRadius: "16px",
 
-  border: `1px solid ${alpha(theme.palette.divider, 0.8)}`,
+  // border: `1px solid ${alpha(theme.palette.divider, 0.8)}`,
 
-  background: `linear-gradient(
-    145deg,
-    ${alpha(theme.palette.primary.main, 0.05)} 0%,
-    ${theme.palette.background.paper} 65%
-  )`,
+  // background: `linear-gradient(
+  //   145deg,
+  //   ${alpha(theme.palette.primary.main, 0.05)} 0%,
+  //   ${theme.palette.background.paper} 65%
+  // )`,
 
   transition: theme.transitions.create(
     ["transform", "border-color", "box-shadow"],
@@ -44,11 +38,12 @@ const PillarsCard = styled(Box)(({ theme }) => ({
   "@media (hover: hover) and (pointer: fine)": {
     "&:hover": {
       transform: "translateY(-4px)",
-      borderColor: alpha(theme.palette.primary.main, 0.45),
-      boxShadow: `0 8px 32px ${alpha(
-        theme.palette.primary.main,
-        0.06,
-      )}`,
+      // borderColor: alpha(theme.palette.primary.main, 0.45),
+      // boxShadow: `0 8px 32px ${alpha(
+      //   theme.palette.primary.main,
+      //   0.06,
+      // )}`
+      // ,
     },
 
     "&:hover .pillar-icon": {
@@ -108,17 +103,17 @@ const pillars = [
   {
     name: "Organize",
     desc: "Bring structure to your projects, tasks, and plans.",
-    icon: <FolderOutlined fontSize="inherit" />,
+    icon: <FolderOutlined color="primary" fontSize="inherit" />,
   },
   {
     name: "Create",
     desc: "Capture ideas and turn thoughts into something real.",
-    icon: <CreateOutlined fontSize="inherit" />,
+    icon: <CreateOutlined color="secondary" fontSize="inherit" />,
   },
   {
     name: "Build",
     desc: "Keep your development workflow in one workspace.",
-    icon: <TerminalOutlined fontSize="inherit" />,
+    icon: <TerminalOutlined color="info" fontSize="inherit" />,
   },
 ];
 

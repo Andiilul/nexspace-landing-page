@@ -3,9 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { AppLayout } from '@component/layouts/_AppLayout.tsx'
-import { ThemeProvider, CssBaseline } from '@mui/material'
 import { theme } from '@/theme'
 import { BrowserRouter } from 'react-router/internal/react-server-client'
+
+import { ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

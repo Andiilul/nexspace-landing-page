@@ -1,7 +1,10 @@
-import { Box, Stack, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { Link } from "react-router";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
+
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 const NotFoundWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
