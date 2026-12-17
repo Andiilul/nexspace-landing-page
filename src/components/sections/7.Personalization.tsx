@@ -13,8 +13,7 @@ import Typography from "@mui/material/Typography";
 import CheckRounded from "@mui/icons-material/CheckRounded";
 import FolderOutlined from "@mui/icons-material/FolderOutlined";
 
-import { alpha } from "@mui/material/styles";
-
+import { alpha, useTheme } from "@mui/material/styles";
 import {
   mockUiPalettes,
   mockUiThemeOptions,
@@ -567,29 +566,28 @@ const ThemeThumbnail = ({
 };
 
 const Personalization = () => {
-  const [activeTheme, setActiveTheme] =
-    useState<MockUiThemeId>("forest");
+  const theme = useTheme();
+
+  const [activeTheme, setActiveTheme] = useState<MockUiThemeId>(
+    () => (theme.palette.mode === "dark" ? "forest" : "sage"),
+  );
 
   const selectedPalette = mockUiPalettes[activeTheme];
-
   return (
     <LayoutWrapper
       sx={(theme) => ({
         position: "relative",
         isolation: "isolate",
         overflow: "hidden",
-
-        backgroundColor: "background.default",
-
         background: `linear-gradient(
-          to bottom,
-          ${theme.palette.background.default} 0%,
-          ${theme.palette.background.paper} 25%,
-          ${theme.palette.background.paper} 75%,
-          ${theme.palette.background.default} 100%
-        )`,
+      to bottom,
+      ${theme.palette.background.default} 0%,
+      ${theme.palette.background.paper} 25%,
+      ${theme.palette.background.paper} 70%,
+      ${theme.palette.background.default} 100%
+    )`,
 
-        // Decorative Glow
+        // Decorative dot pattern
         "&::before": {
           content: '""',
           position: "absolute",
@@ -597,11 +595,18 @@ const Personalization = () => {
           zIndex: -1,
           pointerEvents: "none",
 
-          background: `radial-gradient(
-            ellipse at center,
-            ${alpha(theme.palette.primary.main, 0.08)} 0%,
-            transparent 70%
-          )`,
+          backgroundImage: `radial-gradient(
+        ${alpha(theme.palette.text.primary, 1)} 2px,
+        transparent 1px
+      )`,
+
+          backgroundSize: "24px 24px",
+
+          maskImage: `radial-gradient(
+        ellipse at center,
+        black 0%,
+        transparent 75%
+      )`,
         },
       })}
     >
