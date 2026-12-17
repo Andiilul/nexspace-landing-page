@@ -1,8 +1,14 @@
+import { LayoutContainer, LayoutWrapper } from "@component/layouts/commonLayout"
 
 
 const OfflineFirstPrivacy = () => {
   return (
-    <div>OfflineFirstPrivacy</div>
+    <LayoutWrapper>
+      <LayoutContainer>
+
+        OfflineFirstPrivacy
+      </LayoutContainer>
+    </LayoutWrapper>
   )
 }
 

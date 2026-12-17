@@ -12,7 +12,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
 
-    <ThemeProvider theme={theme('light')}>
+    <ThemeProvider theme={theme('dark')}>
       <CssBaseline />
       <BrowserRouter>
         <AppLayout>
