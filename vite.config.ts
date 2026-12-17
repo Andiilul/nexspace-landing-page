@@ -1,17 +1,14 @@
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import babel from "@rolldown/plugin-babel";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { fileURLToPath } from "url";
 
 // https://vite.dev/config/
 export default defineConfig({
-	devtools: {
-		apply: "serve",
-	},
+	devtools: false,
 	server: {
 		allowedHosts: true,
 	},
-	plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
+	plugins: [react()],
 	resolve: {
 		alias: {
 			"@sections": fileURLToPath(

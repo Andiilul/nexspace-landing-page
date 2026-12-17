@@ -6,7 +6,7 @@ import DeveloperWorkspace from '@sections/5.DeveloperWorkspace'
 import InteractiveCanvas from '@sections/6.InteractiveCanvas'
 import Personalization from '@sections/7.Personalization'
 import OfflineFirstPrivacy from '@sections/8.OfflineFirstPrivacy'
-import Download from '@sections/9.Download'
+import DownloadSection from '@sections/9.Download'
 import Stack from '@mui/material/Stack';
 
 const LandingPage = () => {
@@ -20,7 +20,7 @@ const LandingPage = () => {
       <InteractiveCanvas />
       <Personalization />
       <OfflineFirstPrivacy />
-      <Download />
+      <DownloadSection />
     </Stack>)
 }
 

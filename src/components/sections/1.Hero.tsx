@@ -141,13 +141,12 @@ const Hero = () => {
 
         <Stack
           sx={{
-            flex: { md: "1 1 40%" },
             minWidth: 0,
             width: { xs: "100%", md: "auto" },
             gap: 2,
             justifyContent: "center",
             alignItems: "center",
-            display: { xs: "none", md: "block" }
+            display: { xs: "none", md: "block" },
           }}
         >
           <Box
@@ -160,16 +159,19 @@ const Hero = () => {
               maxWidth: { xs: 200, sm: 280, md: 360 },
               height: "auto",
               objectFit: "contain",
+
             }}
           />
 
           <Typography
             component="p"
+            variant="h2"
             sx={{
               fontWeight: 600,
-              fontSize: { xs: "2rem", sm: "2.75rem", md: "3.75rem" },
-              letterSpacing: 0,
+              letterSpacing: "-4px",
               color: "primary.main",
+              width: "100%",
+              textAlign: "center"
             }}
           >
             Nexspace.
