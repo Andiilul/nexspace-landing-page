@@ -139,6 +139,7 @@ const ProductShowcase = () => {
           <Box
             component="img"
             src={`/images/2.Product-Showcase A ${theme.palette.mode}.webp`}
+            draggable={false}
             alt="NexSpace Product Showcase"
             sx={{
               display: "block",

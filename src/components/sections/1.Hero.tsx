@@ -153,6 +153,7 @@ const Hero = () => {
             component="img"
             src="/logo/Logo%20Icon%20Only.svg"
             alt="NexSpace"
+            draggable={false}
             sx={{
               display: "block",
               width: "100%",

@@ -123,6 +123,7 @@ const InteractiveCanvas = () => {
               component="img"
               src={`/images/6.${theme.palette.mode}.webp`}
               alt="NexSpace Interactive Canvas"
+              draggable={false}
               loading="lazy"
               decoding="async"
               sx={{

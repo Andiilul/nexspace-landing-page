@@ -22,6 +22,7 @@ const DownloadSection = () => {
         }}>
           <Box component={"img"}
             src="/logo/Logo Icon + BG.png"
+            draggable={false}
             sx={{
               width: "64px",
               height: "64px",

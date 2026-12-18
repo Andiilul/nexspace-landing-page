@@ -266,6 +266,7 @@ const DeveloperWorkspace = () => {
               component="img"
               src={`/images/${features[active].image}${theme.palette.mode}.webp`}
               alt={`NexSpace ${features[active].title}`}
+              draggable={false}
               loading="lazy"
               decoding="async"
               sx={{
