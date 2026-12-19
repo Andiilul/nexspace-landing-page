@@ -126,12 +126,12 @@ const DeveloperWorkspace = () => {
         {/* Feature Showcase */}
         <Box
           sx={(theme) => ({
-            display: "grid",
-
-            gridTemplateColumns: {
-              xs: "minmax(0, 1fr)",
-              md: "minmax(0, 1fr) minmax(0, 2.5fr)",
+            display: "flex",
+            flexDirection: {
+              xs: "column-reverse",
+              lg: "row"
             },
+
 
             alignItems: "flex-start",
             gap: theme.layoutSpacing.md,
@@ -140,10 +140,20 @@ const DeveloperWorkspace = () => {
           {/* Feature Cards */}
           <Box
             sx={(theme) => ({
-              display: "flex",
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                md: "repeat(3, 1fr)", // 3 kolom dengan lebar sama rata
+                lg: "1fr",
+              },
               flexDirection: "column",
               gap: theme.layoutSpacing.xs,
+              width: {
+                xs: "100%",
+                lg: "max-content"
+              }
             })}
+
           >
             {features.map((feature, index) => {
               const Icon = feature.icon;

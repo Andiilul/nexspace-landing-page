@@ -153,7 +153,7 @@ const BentoCard = ({ feature }: BentoCardProps) => {
             inset: "-16px",
             zIndex: -1,
             pointerEvents: "none",
-
+            userSelect:"none",
             background: `radial-gradient(
               ellipse at bottom center,
               ${alpha(theme.palette.primary.main, 0.08)} 0%,
@@ -167,6 +167,7 @@ const BentoCard = ({ feature }: BentoCardProps) => {
           src={`/images/${feature.image} ${theme.palette.mode}.png`}
           alt={`NexSpace ${feature.title}`}
           loading="lazy"
+          draggable={false}
           decoding="async"
           onLoad={(event) => {
             const image = event.currentTarget as HTMLImageElement;
