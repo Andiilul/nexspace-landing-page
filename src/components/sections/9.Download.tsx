@@ -21,8 +21,7 @@ const DownloadSection = () => {
           // backgroundColor: "red"
         }}>
           <Box component={"img"}
-            src="/logo/Logo%20Icon%20+%20BG.png"
-            draggable={false}
+            src="/logo/Logo Icon BG.svg" draggable={false}
             sx={{
               width: "64px",
               height: "64px",
