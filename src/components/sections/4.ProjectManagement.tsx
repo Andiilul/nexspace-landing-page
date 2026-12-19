@@ -25,13 +25,6 @@ const features = [
     image: "4. Bento Overview",
   },
   {
-    title: "Task Management",
-    description:
-      "Organize your tasks, set deadlines, and track what needs to be done.",
-    icon: TaskAltOutlined,
-    image: "4. Bento Task",
-  },
-  {
     title: "Kanban Board",
     description:
       "Visualize your workflow from backlog to completion.",
@@ -44,6 +37,13 @@ const features = [
       "Plan your milestones and see how your project progresses over time.",
     icon: TimelineOutlined,
     image: "4. Bento Timeline",
+  },
+  {
+    title: "Task Management",
+    description:
+      "Organize your tasks, set deadlines, and track what needs to be done.",
+    icon: TaskAltOutlined,
+    image: "4. Bento Task",
   },
 ];
 
